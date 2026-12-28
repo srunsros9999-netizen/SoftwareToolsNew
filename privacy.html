@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ឯកជនភាព | Software Tools Cambodia</title>
+  <meta name="description" content="គោលការណ៍ឯកជនភាពរបស់ Software Tools" />
+  <meta property="og:title" content="ឯកជនភាព | Software Tools Cambodia" />
+  <meta property="og:description" content="គោលការណ៍ឯកជនភាពរបស់ Software Tools" />
+  <link rel="icon" href="img/A.1.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="Style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html"><img src="img/A.1.jpg" alt="" width="40" height="40" />Software Tools</a>
+    <nav>
+      <a href="index.html">ទំព័រដើម</a>
+      <a href="MyProduct.html">ផលិតផល</a>
+    </nav>
+    <button class="cart-btn" id="cart-open" type="button">កន្ត្រក <span id="cart-count">0</span></button>
+  </header>
+
+  <main>
+    <section class="band prose">
+      <h1>គោលការណ៍ឯកជនភាព</h1>
+      <h2>ពេលអ្នកបញ្ជាទិញ</h2>
+      <p>យើងទទួលឈ្មោះ លេខ Telegram ទំនិញ តម្លៃ និងរូបវិក្កយបត្រដែលអ្នកផ្ញើ។ ទិន្នន័យនេះត្រូវបានផ្ញើទៅ Google Apps Script និង Telegram របស់ហាង ដើម្បីដំណើរការការបញ្ជាទិញ។</p>
+      <h2>ពេលអ្នកចូលមើល</h2>
+      <p>យើងរាប់ចំនួនអ្នកចូលមើល ដោយប្រើលេខសម្គាល់ចៃដន្យដែលរក្សាទុកក្នុង Browser របស់អ្នក។ លេខនេះមិនមានឈ្មោះ ឬលេខទូរស័ព្ទរបស់អ្នកទេ។ ទំនិញក្នុងកន្ត្រកក៏ត្រូវបានរក្សាទុកក្នុង Browser ដែរ។</p>
+      <h2>សំណួរ</h2>
+      <p>សូមទាក់ទង Admin តាម <a href="https://t.me/ChhaySemZ" target="_blank" rel="noopener">Telegram</a>។</p>
+    </section>
+  </main>
+
+  <footer class="band footer">
+    <div class="cols">
+      <div>
+        <h2>Software Tools</h2>
+        <p>យើងផ្តល់ជូន Software Tools គុណភាពខ្ពស់ តម្លៃសមរម្យ និងងាយស្រួលប្រើប្រាស់។</p>
+      </div>
+      <div>
+        <h2>ទំនាក់ទំនង</h2>
+        <ul>
+          <li><a href="https://t.me/ChhaySemZ" target="_blank" rel="noopener">Telegram Admin</a></li>
+          <li><a href="https://t.me/TheDigitalMarketingNew" target="_blank" rel="noopener">Telegram Channel</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61551780722669" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="tel:010827118">010 827 118</a> / <a href="tel:077772604">077 772 604</a></li>
+          <li><a href="mailto:Englovnika292@gmail.com">Englovnika292@gmail.com</a></li>
+        </ul>
+      </div>
+      <!-- លាក់រហូតដល់ api/visit.js ភ្ជាប់ database រួច -->
+      <div id="visits" hidden>
+        <h2>អ្នកចូលមើល</h2>
+        <dl>
+          <div><dt>កំពុងមើលឥឡូវនេះ</dt><dd data-visit="online"></dd></div>
+          <div><dt>អ្នកចូលមើលថ្ងៃនេះ</dt><dd data-visit="today"></dd></div>
+          <div><dt>អ្នកចូលមើលសរុប</dt><dd data-visit="visitors"></dd></div>
+          <div><dt>ចំនួនបើកទំព័រសរុប</dt><dd data-visit="views"></dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="legal">© 2026 Software Tools. <a href="privacy.html">គោលការណ៍ឯកជនភាព</a></p>
+  </footer>
+
+  <dialog id="cart" aria-labelledby="cart-title">
+    <div class="cart-head">
+      <h2 id="cart-title">កន្ត្រកទំនិញរបស់អ្នក</h2>
+      <button type="button" class="x" id="cart-close" aria-label="បិទ">&times;</button>
+    </div>
+    <ul id="cart-items"></ul>
+    <form id="order">
+      <div class="promo">
+        <input id="promo-code" type="text" placeholder="កូដចុះថ្លៃ" aria-label="កូដចុះថ្លៃ" autocomplete="off" />
+        <button type="button" id="promo-apply" class="btn plain">ប្រើ</button>
+      </div>
+      <p class="total"><span id="discount"></span><span>សរុប <b id="cart-total">$0.00</b></span></p>
+      <label for="user-name">ឈ្មោះរបស់អ្នក</label>
+      <input id="user-name" type="text" autocomplete="name" required />
+      <label for="user-phone">លេខ Telegram</label>
+      <input id="user-phone" type="text" autocomplete="tel" required />
+      <div id="pay" hidden>
+        <p>សូមស្កេនបង់ប្រាក់ រួច Upload វិក្កយបត្រ</p>
+        <img src="img/MyQr.jpg" alt="QR Code សម្រាប់បង់ប្រាក់" width="444" height="623" loading="lazy" />
+        <label for="screenshot-input">រូប Screenshot វិក្កយបត្រ</label>
+        <input id="screenshot-input" type="file" accept="image/*" />
+      </div>
+      <button id="btn-main" class="btn wide">បន្តទៅការបង់ប្រាក់</button>
+    </form>
+    <p id="msg" role="status"></p>
+    <a class="help" href="https://t.me/ChhaySemZ" target="_blank" rel="noopener">ត្រូវការជំនួយ? ទាក់ទង Admin</a>
+  </dialog>
+  <div id="toast" role="status"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
